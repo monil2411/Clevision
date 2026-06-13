@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clevision - Building the Future of Web</title>
+  <meta name="description" content="Clevision is a modern digital agency crafting beautiful, high-performance web experiences with cutting-edge design and technology.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            accent: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+              950: '#2e1065',
+            }
+          },
+          scale: {
+            '102': '1.02',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Scrollbar & Selection Styling -->
+  <style>
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+    ::selection {
+      background-color: #8b5cf6;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-slate-100 font-sans selection:bg-accent-500 overflow-x-hidden">
+
+  <!-- Glow effects behind elements -->
+  <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 overflow-hidden">
+    <div class="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] bg-accent-500/10 rounded-full blur-[100px] sm:blur-[130px]"></div>
+    <div class="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] bg-indigo-500/10 rounded-full blur-[100px] sm:blur-[130px]"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-900/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#home" class="font-heading text-2xl font-bold tracking-tight text-white flex items-center gap-1 group">
+        <span>Clevision</span><span class="text-accent-500 transition-transform duration-300 group-hover:scale-125">.</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center space-x-8">
+        <a href="#home" class="text-slate-300 hover:text-white text-sm font-medium transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-0 hover:after:w-full after:bg-accent-500 after:transition-all after:duration-300">Home</a>
+        <a href="#about" class="text-slate-300 hover:text-white text-sm font-medium transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-0 hover:after:w-full after:bg-accent-500 after:transition-all after:duration-300">About</a>
+        <a href="#services" class="text-slate-300 hover:text-white text-sm font-medium transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-0 hover:after:w-full after:bg-accent-500 after:transition-all after:duration-300">Services</a>
+        <a href="#contact" class="text-slate-300 hover:text-white text-sm font-medium transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-0 hover:after:w-full after:bg-accent-500 after:transition-all after:duration-300">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="hidden md:block">
+        <a href="#contact" class="inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 rounded-xl hover:border-zinc-700 active:scale-95 transition-all duration-200">
+          Get in Touch
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden relative w-6 h-6 focus:outline-none z-50" aria-label="Toggle Navigation Menu">
+        <span id="line1" class="absolute block w-6 h-0.5 bg-slate-300 rounded transition-all duration-300 ease-in-out top-1 left-0"></span>
+        <span id="line2" class="absolute block w-6 h-0.5 bg-slate-300 rounded transition-all duration-300 ease-in-out top-3 left-0"></span>
+        <span id="line3" class="absolute block w-6 h-0.5 bg-slate-300 rounded transition-all duration-300 ease-in-out top-5 left-0"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-zinc-950/98 backdrop-blur-xl flex-col justify-center items-center space-y-8 text-2xl font-heading font-semibold md:hidden">
+      <a href="#home" class="mobile-link text-slate-300 hover:text-white transition-colors duration-200">Home</a>
+      <a href="#about" class="mobile-link text-slate-300 hover:text-white transition-colors duration-200">About</a>
+      <a href="#services" class="mobile-link text-slate-300 hover:text-white transition-colors duration-200">Services</a>
+      <a href="#contact" class="mobile-link text-slate-300 hover:text-white transition-colors duration-200">Contact</a>
+      <a href="#contact" class="mobile-link inline-flex items-center justify-center px-6 py-3.5 text-base font-semibold text-white bg-gradient-to-r from-accent-600 to-indigo-600 rounded-xl hover:from-accent-500 hover:to-indigo-500 transition-all duration-200 shadow-lg shadow-accent-500/10">
+        Get Started
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative min-h-screen pt-32 pb-20 flex items-center overflow-hidden z-10">
+    <!-- Grid Overlay -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#18181b_1px,transparent_1px),linear-gradient(to_bottom,#18181b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-35 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 w-full relative">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
+        
+        <!-- Hero Text content -->
+        <div class="flex-1 text-center lg:text-left">
+          <!-- Tag Pill -->
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-accent-500/10 text-accent-400 border border-accent-500/20 mb-6 tracking-wide uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent-500 animate-pulse"></span>
+            Future of Web
+          </div>
+          
+          <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
+            Building the <span class="bg-gradient-to-r from-accent-400 via-purple-400 to-indigo-400 bg-clip-text text-transparent">Future of Web</span>
+          </h1>
+          
+          <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+            We craft bespoke, blazing-fast digital experiences that bridge the gap between design and high-performance technology. Our mission is to propel your business forward with stunning aesthetics and optimized architectures.
+          </p>
+          
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#contact" class="group inline-flex items-center justify-center w-full sm:w-auto px-6 py-3.5 text-base font-semibold text-white bg-gradient-to-r from-accent-600 to-indigo-600 rounded-xl hover:from-accent-500 hover:to-indigo-500 focus:outline-none focus:ring-2 focus:ring-accent-500/50 hover:shadow-lg hover:shadow-accent-500/25 active:scale-95 transition-all duration-200">
+              Get Started
+              <svg class="w-4 h-4 ml-2 transform transition-transform duration-200 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+            <a href="#about" class="inline-flex items-center justify-center w-full sm:w-auto px-6 py-3.5 text-base font-semibold text-slate-300 hover:text-white bg-zinc-900/60 hover:bg-zinc-800/80 border border-zinc-800 rounded-xl hover:border-zinc-700 backdrop-blur-sm active:scale-95 transition-all duration-200">
+              Learn More
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Image content -->
+        <div class="flex-1 w-full max-w-md lg:max-w-xl">
+          <div class="relative group rounded-3xl overflow-hidden shadow-2xl shadow-accent-950/20 border border-zinc-800/60 p-2 bg-zinc-900/30 backdrop-blur-sm">
+            <!-- Glow under the image border -->
+            <div class="absolute -inset-1 bg-gradient-to-r from-accent-500 to-indigo-500 rounded-3xl blur-xl opacity-20 group-hover:opacity-35 transition-opacity duration-500 pointer-events-none"></div>
+            
+            <img src="hero_illustration.png" alt="Futuristic web development visual illustration" class="relative w-full h-auto object-cover rounded-2xl transform transition-transform duration-700 group-hover:scale-102">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-24 relative border-t border-zinc-900 bg-zinc-950/40 z-10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col lg:flex-row items-center gap-16">
+        
+        <!-- Stats Grid (Left) -->
+        <div class="flex-1 w-full grid grid-cols-2 gap-4 sm:gap-6 order-2 lg:order-1">
+          <div class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 backdrop-blur-sm hover:border-accent-500/30 transition-all duration-300 group">
+            <div class="font-heading text-3xl sm:text-4xl font-extrabold text-white group-hover:text-accent-400 transition-colors duration-300 mb-2">100+</div>
+            <div class="text-slate-400 text-xs sm:text-sm uppercase tracking-wider font-semibold">Projects Completed</div>
+          </div>
+          <div class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 backdrop-blur-sm hover:border-accent-500/30 transition-all duration-300 group">
+            <div class="font-heading text-3xl sm:text-4xl font-extrabold text-white group-hover:text-accent-400 transition-colors duration-300 mb-2">99%</div>
+            <div class="text-slate-400 text-xs sm:text-sm uppercase tracking-wider font-semibold">Client Satisfaction</div>
+          </div>
+          <div class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 backdrop-blur-sm hover:border-accent-500/30 transition-all duration-300 group">
+            <div class="font-heading text-3xl sm:text-4xl font-extrabold text-white group-hover:text-accent-400 transition-colors duration-300 mb-2">10x</div>
+            <div class="text-slate-400 text-xs sm:text-sm uppercase tracking-wider font-semibold">Performance Speedup</div>
+          </div>
+          <div class="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-6 backdrop-blur-sm hover:border-accent-500/30 transition-all duration-300 group">
+            <div class="font-heading text-3xl sm:text-4xl font-extrabold text-white group-hover:text-accent-400 transition-colors duration-300 mb-2">24/7</div>
+            <div class="text-slate-400 text-xs sm:text-sm uppercase tracking-wider font-semibold">Dedicated Support</div>
+          </div>
+        </div>
+
+        <!-- About Text content (Right) -->
+        <div class="flex-1 order-1 lg:order-2 text-center lg:text-left">
+          <div class="text-accent-400 text-xs uppercase tracking-wider font-bold mb-3">Who We Are</div>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-6 leading-tight">
+            Crafting Digital Solutions with Design & Rigor
+          </h2>
+          <p class="text-slate-400 mb-6 leading-relaxed">
+            At Clevision, we believe the best websites don't just present information—they create memorable, intuitive journeys. We are developers, designers, and thinkers who challenge traditional constraints to build lightning-fast web assets.
+          </p>
+          <p class="text-slate-400 mb-8 leading-relaxed">
+            By combining high-performance engineering with visually striking UI layouts, we help brands stand out in a crowded digital landscape.
+          </p>
+          <ul class="space-y-3.5 max-w-md mx-auto lg:mx-0 text-left">
+            <li class="flex items-center gap-3">
+              <span class="flex-shrink-0 w-5 h-5 rounded-full bg-accent-500/10 flex items-center justify-center text-accent-400">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="text-slate-300 text-sm font-medium">Immersive Interactive Design</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="flex-shrink-0 w-5 h-5 rounded-full bg-accent-500/10 flex items-center justify-center text-accent-400">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="text-slate-300 text-sm font-medium">Scalable Web Architectures</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="flex-shrink-0 w-5 h-5 rounded-full bg-accent-500/10 flex items-center justify-center text-accent-400">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span class="text-slate-300 text-sm font-medium">Optimized for SEO and Core Web Vitals</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-24 relative border-t border-zinc-900 bg-zinc-950 z-10">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- Section Title -->
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <div class="text-accent-400 text-xs uppercase tracking-wider font-bold mb-3">Our Expertise</div>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-4">Services We Provide</h2>
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          From concept to launch, we offer fully comprehensive design and engineering services to transform your digital ideas into scalable realities.
+        </p>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Card 1 -->
+        <div class="group relative bg-zinc-900/30 border border-zinc-800/80 rounded-3xl p-8 hover:-translate-y-2 hover:border-accent-500/30 hover:shadow-2xl hover:shadow-accent-950/10 transition-all duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-accent-500/10 border border-accent-500/20 flex items-center justify-center text-accent-400 mb-6 group-hover:scale-110 group-hover:bg-accent-500/20 transition-all duration-300">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="font-heading text-xl font-bold text-white mb-4">UI/UX Design</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Beautiful, user-focused wireframes, visual systems, and motion prototypes that define your brand and captivate visitors immediately.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="group relative bg-zinc-900/30 border border-zinc-800/80 rounded-3xl p-8 hover:-translate-y-2 hover:border-accent-500/30 hover:shadow-2xl hover:shadow-accent-950/10 transition-all duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-accent-500/10 border border-accent-500/20 flex items-center justify-center text-accent-400 mb-6 group-hover:scale-110 group-hover:bg-accent-500/20 transition-all duration-300">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+          </div>
+          <h3 class="font-heading text-xl font-bold text-white mb-4">Web Engineering</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Blazing-fast engineering utilizing optimized stacks, responsive styling, APIs, and state management designed to scale securely.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="group relative bg-zinc-900/30 border border-zinc-800/80 rounded-3xl p-8 hover:-translate-y-2 hover:border-accent-500/30 hover:shadow-2xl hover:shadow-accent-950/10 transition-all duration-300">
+          <div class="w-12 h-12 rounded-2xl bg-accent-500/10 border border-accent-500/20 flex items-center justify-center text-accent-400 mb-6 group-hover:scale-110 group-hover:bg-accent-500/20 transition-all duration-300">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="font-heading text-xl font-bold text-white mb-4">Speed & SEO</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Performance audits, SEO optimization, and web accessibility alignment that delivers high search rankings and unmatched load speeds.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-24 relative border-t border-zinc-900 bg-zinc-950/40 z-10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col lg:flex-row items-stretch gap-16">
+        
+        <!-- Contact Information (Left) -->
+        <div class="flex-1 flex flex-col justify-between">
+          <div>
+            <div class="text-accent-400 text-xs uppercase tracking-wider font-bold mb-3">Get in Touch</div>
+            <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-6 leading-tight">
+              Let's Build Something Brilliant Together
+            </h2>
+            <p class="text-slate-400 mb-8 leading-relaxed max-w-md">
+              Have a project in mind or want to know how we can enhance your web footprint? Send us a message and we'll reply within 24 hours.
+            </p>
+          </div>
+
+          <!-- Info Blocks -->
+          <div class="space-y-6">
+            <!-- Email -->
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-accent-400">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Email Us</div>
+                <a href="mailto:hello@clevision.com" class="text-slate-200 hover:text-accent-400 transition-colors text-sm font-medium">hello@clevision.com</a>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-accent-400">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Call Us</div>
+                <a href="tel:+15550192834" class="text-slate-200 hover:text-accent-400 transition-colors text-sm font-medium">+1 (555) 019-2834</a>
+              </div>
+            </div>
+
+            <!-- Address -->
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-accent-400">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Visit Our HQ</div>
+                <span class="text-slate-200 text-sm font-medium">100 Pine Street, San Francisco, CA 94111</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form (Right) -->
+        <div class="flex-1 bg-zinc-900/30 border border-zinc-800/80 rounded-3xl p-8 backdrop-blur-sm shadow-xl">
+          <form id="contact-form" class="space-y-6" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="name" class="block text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Your Name</label>
+                <input type="text" id="name" required class="w-full bg-zinc-900/50 border border-zinc-800 focus:border-accent-500 focus:ring-1 focus:ring-accent-500/30 rounded-xl px-4 py-3 text-white text-sm outline-none transition-all duration-200 placeholder:text-zinc-600" placeholder="Jane Doe">
+              </div>
+              <div>
+                <label for="email" class="block text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Email Address</label>
+                <input type="email" id="email" required class="w-full bg-zinc-900/50 border border-zinc-800 focus:border-accent-500 focus:ring-1 focus:ring-accent-500/30 rounded-xl px-4 py-3 text-white text-sm outline-none transition-all duration-200 placeholder:text-zinc-600" placeholder="jane@example.com">
+              </div>
+            </div>
+
+            <div>
+              <label for="subject" class="block text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Subject</label>
+              <input type="text" id="subject" required class="w-full bg-zinc-900/50 border border-zinc-800 focus:border-accent-500 focus:ring-1 focus:ring-accent-500/30 rounded-xl px-4 py-3 text-white text-sm outline-none transition-all duration-200 placeholder:text-zinc-600" placeholder="Project inquiry">
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Message</label>
+              <textarea id="message" rows="5" required class="w-full bg-zinc-900/50 border border-zinc-800 focus:border-accent-500 focus:ring-1 focus:ring-accent-500/30 rounded-xl px-4 py-3 text-white text-sm outline-none transition-all duration-200 resize-none placeholder:text-zinc-600" placeholder="Tell us about your project or goal..."></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-4 px-6 text-sm font-semibold text-white bg-gradient-to-r from-accent-600 to-indigo-600 rounded-xl hover:from-accent-500 hover:to-indigo-500 focus:outline-none hover:shadow-lg hover:shadow-accent-500/25 active:scale-98 transition-all duration-200">
+              Send Message
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-zinc-950 border-t border-zinc-900 pt-16 pb-12 relative z-10">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- Footer Top Link Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        
+        <!-- Brand Info -->
+        <div class="space-y-4">
+          <a href="#home" class="font-heading text-2xl font-bold tracking-tight text-white flex items-center gap-1">
+            <span>Clevision</span><span class="text-accent-500">.</span>
+          </a>
+          <p class="text-slate-400 text-sm leading-relaxed max-w-xs">
+            Designing and engineering premium web experiences for ambitious brands globally. Let's make the web spectacular.
+          </p>
+          <!-- Social Icons -->
+          <div class="flex items-center space-x-4 pt-2">
+            <!-- Twitter/X -->
+            <a href="https://twitter.com" target="_blank" class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-850 hover:border-accent-500/40 hover:text-white flex items-center justify-center text-slate-400 transition-colors duration-200" aria-label="Follow us on Twitter/X">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <!-- GitHub -->
+            <a href="https://github.com" target="_blank" class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-850 hover:border-accent-500/40 hover:text-white flex items-center justify-center text-slate-400 transition-colors duration-200" aria-label="Follow us on GitHub">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+              </svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="https://linkedin.com" target="_blank" class="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-850 hover:border-accent-500/40 hover:text-white flex items-center justify-center text-slate-400 transition-colors duration-200" aria-label="Connect with us on LinkedIn">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="space-y-4">
+          <h4 class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Quick Navigation</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><a href="#home" class="hover:text-accent-400 transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-accent-400 transition-colors">About Us</a></li>
+            <li><a href="#services" class="hover:text-accent-400 transition-colors">Our Services</a></li>
+            <li><a href="#contact" class="hover:text-accent-400 transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact details -->
+        <div class="space-y-4">
+          <h4 class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Contact Info</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <a href="mailto:hello@clevision.com" class="hover:text-accent-400 transition-colors">hello@clevision.com</a>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <a href="tel:+15550192834" class="hover:text-accent-400 transition-colors">+1 (555) 019-2834</a>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              </svg>
+              <span class="text-slate-400">San Francisco, CA</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Newsletter block -->
+        <div class="space-y-4">
+          <h4 class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Subscribe</h4>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Get the latest web design insights and project releases directly in your inbox.
+          </p>
+          <form class="flex gap-2" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+            <input type="email" required placeholder="Email address" class="bg-zinc-900/60 border border-zinc-800 focus:border-accent-500 focus:ring-1 focus:ring-accent-500/30 rounded-lg px-3 py-2 text-xs text-white outline-none w-full placeholder:text-zinc-600 transition-colors">
+            <button type="submit" class="px-4 py-2 bg-accent-600 hover:bg-accent-500 text-white font-semibold text-xs rounded-lg active:scale-95 transition-all">
+              Join
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="border-t border-zinc-900 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div>
+          &copy; 2026 Clevision Technologies. All rights reserved.
+        </div>
+        <div class="flex space-x-6">
+          <a href="#" class="hover:text-slate-300 transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-slate-300 transition-colors">Terms of Service</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Javascript Logic -->
+  <script>
+    // Elements
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const line1 = document.getElementById('line1');
+    const line2 = document.getElementById('line2');
+    const line3 = document.getElementById('line3');
+    const header = document.querySelector('header');
+    
+    // Toggle mobile menu
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      
+      if (isOpen) {
+        // Close menu
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+        
+        // Reset hamburger lines
+        line1.classList.remove('top-3', 'rotate-45');
+        line1.classList.add('top-1');
+        line2.classList.remove('opacity-0');
+        line3.classList.remove('top-3', '-rotate-45');
+        line3.classList.add('top-5');
+      } else {
+        // Open menu
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.classList.add('flex');
+        
+        // Change to X
+        line1.classList.remove('top-1');
+        line1.classList.add('top-3', 'rotate-45');
+        line2.classList.add('opacity-0');
+        line3.classList.remove('top-5');
+        line3.classList.add('top-3', '-rotate-45');
+      }
+    });
+
+    // Close mobile menu when links are clicked
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+        
+        line1.classList.remove('top-3', 'rotate-45');
+        line1.classList.add('top-1');
+        line2.classList.remove('opacity-0');
+        line3.classList.remove('top-3', '-rotate-45');
+        line3.classList.add('top-5');
+      });
+    });
+
+    // Dynamic header padding & border active on scroll
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        header.classList.add('py-2', 'shadow-lg', 'bg-zinc-950/90');
+        header.classList.remove('py-4', 'bg-zinc-950/80');
+      } else {
+        header.classList.add('py-4', 'bg-zinc-950/80');
+        header.classList.remove('py-2', 'shadow-lg', 'bg-zinc-950/90');
+      }
+    });
+  </script>
+</body>
+</html>
